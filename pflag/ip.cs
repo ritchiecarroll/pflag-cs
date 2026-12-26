@@ -3,7 +3,6 @@ namespace go.github.com.spf13;
 using fmt = fmt_package;
 using net = net_package;
 using strings = strings_package;
-using static pflag_package;
 
 partial class pflag_package {
 
@@ -16,10 +15,8 @@ internal static ж<ipValue> newIPValue(net.IP val, ж<net.IP> Ꮡp) {
     return Ꮡp.Reinterpret<net.IP, ipValue>();
 }
 
-} partial class pflagᴛipValue {
-
-internal static @string String(this ref ipValue i) { return ((net.IP)(i)).String(); }
-internal static error Set(this ref ipValue i, @string s) {
+internal static @string String⁔(/*this*/ ref ipValue i) { return ((net.IP)(i)).String(); }
+internal static error Set⁔(/*this*/ ref ipValue i, @string s) {
     if (s == ""u8) {
         return default;
     }
@@ -31,11 +28,9 @@ internal static error Set(this ref ipValue i, @string s) {
     return default;
 }
 
-internal static @string Type(this ref ipValue i) {
+internal static @string Type⁔(/*this*/ ref ipValue i) {
     return "ip";
 }
-
-} partial class pflag_package {
 
 internal static (any, error) ipConv(@string sval) {
     var ip = net.ParseIP(sval);
@@ -45,9 +40,7 @@ internal static (any, error) ipConv(@string sval) {
     return (default, fmt.Errorf("invalid string being converted to IP address: %s"u8, sval));
 }
 
-} partial class pflagᴛFlagSet {
-
-public static (net.IP, error) GetIP(this ж<FlagSet> Ꮡf, @string name) {
+internal static (net.IP, error) GetIP⁔(/*this*/ ж<FlagSet> Ꮡf, @string name) {
     var (val, err) = Ꮡf.getFlagType(name, "ip", ipConv);
     if (err != nil) {
         return (default, err);
@@ -55,39 +48,35 @@ public static (net.IP, error) GetIP(this ж<FlagSet> Ꮡf, @string name) {
     return (val._<net.IP>(), default);
 }
 
-public static void IPVar(this ж<FlagSet> Ꮡf, ж<net.IP> p, @string name, net.IP value, @string usage) {
+internal static partial void IPVar⁔(/*this*/ ж<FlagSet> Ꮡf, ж<net.IP> p, @string name, net.IP value, @string usage) {
     Ꮡf.VarP(new ipValueжValue(newIPValue(value, p)), name, "", usage);
 }
 
-public static void IPVarP(this ж<FlagSet> Ꮡf, ж<net.IP> p, @string name, @string shorthand, net.IP value, @string usage) {
+internal static partial void IPVarP⁔(/*this*/ ж<FlagSet> Ꮡf, ж<net.IP> p, @string name, @string shorthand, net.IP value, @string usage) {
     Ꮡf.VarP(new ipValueжValue(newIPValue(value, p)), name, shorthand, usage);
 }
 
-} partial class pflag_package {
-
-public static void IPVar(ж<net.IP> p, @string name, net.IP value, @string usage) {
-    CommandLine.VarP(new ipValueжValue(newIPValue(value, p)), name, "", usage);
+public static partial void IPVar(ж<net.IP> p, @string name, net.IP value, @string usage) {
+    var evalᴛ1 = newIPValue(value, p);
+    CommandLine.VarP(new ipValueжValue(evalᴛ1), name, "", usage);
 }
 
-public static void IPVarP(ж<net.IP> p, @string name, @string shorthand, net.IP value, @string usage) {
-    CommandLine.VarP(new ipValueжValue(newIPValue(value, p)), name, shorthand, usage);
+public static partial void IPVarP(ж<net.IP> p, @string name, @string shorthand, net.IP value, @string usage) {
+    var evalᴛ1 = newIPValue(value, p);
+    CommandLine.VarP(new ipValueжValue(evalᴛ1), name, shorthand, usage);
 }
 
-} partial class pflagᴛFlagSet {
-
-public static ж<net.IP> IP(this ж<FlagSet> Ꮡf, @string name, net.IP value, @string usage) {
+internal static ж<net.IP> IP⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, net.IP value, @string usage) {
     var p = @new<net.IP>();
     Ꮡf.IPVarP(p, name, "", value, usage);
     return p;
 }
 
-public static ж<net.IP> IPP(this ж<FlagSet> Ꮡf, @string name, @string shorthand, net.IP value, @string usage) {
+internal static ж<net.IP> IPP⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, @string shorthand, net.IP value, @string usage) {
     var p = @new<net.IP>();
     Ꮡf.IPVarP(p, name, shorthand, value, usage);
     return p;
 }
-
-} partial class pflag_package {
 
 public static ж<net.IP> IP(@string name, net.IP value, @string usage) {
     return CommandLine.IPP(name, "", value, usage);

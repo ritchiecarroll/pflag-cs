@@ -5,7 +5,6 @@ using csv = go.encoding.csv_package;
 using strings = strings_package;
 using go.encoding;
 using io = io_package;
-using static pflag_package;
 
 partial class pflag_package {
 
@@ -41,9 +40,7 @@ internal static (@string, error) writeAsCSV(slice<@string> vals) {
     return (strings.TrimSuffix(b.String(), "\n"), default);
 }
 
-} partial class pflagᴛstringSliceValue {
-
-internal static error Set(this ref stringSliceValue s, @string val) {
+internal static error Set⁔(/*this*/ ref stringSliceValue s, @string val) {
     var (v, err) = readAsCSV(val);
     if (err != nil) {
         return err;
@@ -57,30 +54,28 @@ internal static error Set(this ref stringSliceValue s, @string val) {
     return default;
 }
 
-internal static @string Type(this ref stringSliceValue s) {
+internal static @string Type⁔(/*this*/ ref stringSliceValue s) {
     return "stringSlice";
 }
 
-internal static @string String(this ref stringSliceValue s) {
+internal static @string String⁔(/*this*/ ref stringSliceValue s) {
     var (str, _) = writeAsCSV(s.value.ValueSlot);
     return "["u8 + str + "]"u8;
 }
 
-internal static error Append(this ref stringSliceValue s, @string val) {
+internal static error Append⁔(/*this*/ ref stringSliceValue s, @string val) {
     s.value.ValueSlot = append(s.value.ValueSlot, val);
     return default;
 }
 
-internal static error Replace(this ref stringSliceValue s, slice<@string> val) {
+internal static error Replace⁔(/*this*/ ref stringSliceValue s, slice<@string> val) {
     s.value.ValueSlot = val;
     return default;
 }
 
-internal static slice<@string> GetSlice(this ref stringSliceValue s) {
+internal static slice<@string> GetSlice⁔(/*this*/ ref stringSliceValue s) {
     return s.value.ValueSlot;
 }
-
-} partial class pflag_package {
 
 internal static (any, error) stringSliceConv(@string sval) {
     sval = sval.slice(1, len(sval) - 1);
@@ -91,9 +86,7 @@ internal static (any, error) stringSliceConv(@string sval) {
     return (ᴛ1, ᴛ2);
 }
 
-} partial class pflagᴛFlagSet {
-
-public static (slice<@string>, error) GetStringSlice(this ж<FlagSet> Ꮡf, @string name) {
+internal static (slice<@string>, error) GetStringSlice⁔(/*this*/ ж<FlagSet> Ꮡf, @string name) {
     var (val, err) = Ꮡf.getFlagType(name, "stringSlice", stringSliceConv);
     if (err != nil) {
         return (slice<@string>([]), err);
@@ -101,39 +94,35 @@ public static (slice<@string>, error) GetStringSlice(this ж<FlagSet> Ꮡf, @str
     return (val._<slice<@string>>(), default);
 }
 
-public static void StringSliceVar(this ж<FlagSet> Ꮡf, ж<slice<@string>> p, @string name, slice<@string> value, @string usage) {
+internal static partial void StringSliceVar⁔(/*this*/ ж<FlagSet> Ꮡf, ж<slice<@string>> p, @string name, slice<@string> value, @string usage) {
     Ꮡf.VarP(new stringSliceValueжValue(newStringSliceValue(value, p)), name, "", usage);
 }
 
-public static void StringSliceVarP(this ж<FlagSet> Ꮡf, ж<slice<@string>> p, @string name, @string shorthand, slice<@string> value, @string usage) {
+internal static partial void StringSliceVarP⁔(/*this*/ ж<FlagSet> Ꮡf, ж<slice<@string>> p, @string name, @string shorthand, slice<@string> value, @string usage) {
     Ꮡf.VarP(new stringSliceValueжValue(newStringSliceValue(value, p)), name, shorthand, usage);
 }
 
-} partial class pflag_package {
-
-public static void StringSliceVar(ж<slice<@string>> p, @string name, slice<@string> value, @string usage) {
-    CommandLine.VarP(new stringSliceValueжValue(newStringSliceValue(value, p)), name, "", usage);
+public static partial void StringSliceVar(ж<slice<@string>> p, @string name, slice<@string> value, @string usage) {
+    var evalᴛ1 = newStringSliceValue(value, p);
+    CommandLine.VarP(new stringSliceValueжValue(evalᴛ1), name, "", usage);
 }
 
-public static void StringSliceVarP(ж<slice<@string>> p, @string name, @string shorthand, slice<@string> value, @string usage) {
-    CommandLine.VarP(new stringSliceValueжValue(newStringSliceValue(value, p)), name, shorthand, usage);
+public static partial void StringSliceVarP(ж<slice<@string>> p, @string name, @string shorthand, slice<@string> value, @string usage) {
+    var evalᴛ1 = newStringSliceValue(value, p);
+    CommandLine.VarP(new stringSliceValueжValue(evalᴛ1), name, shorthand, usage);
 }
 
-} partial class pflagᴛFlagSet {
-
-public static ж<slice<@string>> StringSlice(this ж<FlagSet> Ꮡf, @string name, slice<@string> value, @string usage) {
+internal static ж<slice<@string>> StringSlice⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, slice<@string> value, @string usage) {
     ref var p = ref heap<slice<@string>>(slice<@string>([]), out var Ꮡp);
     Ꮡf.StringSliceVarP(Ꮡp, name, "", value, usage);
     return Ꮡp;
 }
 
-public static ж<slice<@string>> StringSliceP(this ж<FlagSet> Ꮡf, @string name, @string shorthand, slice<@string> value, @string usage) {
+internal static ж<slice<@string>> StringSliceP⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, @string shorthand, slice<@string> value, @string usage) {
     ref var p = ref heap<slice<@string>>(slice<@string>([]), out var Ꮡp);
     Ꮡf.StringSliceVarP(Ꮡp, name, shorthand, value, usage);
     return Ꮡp;
 }
-
-} partial class pflag_package {
 
 public static ж<slice<@string>> StringSlice(@string name, slice<@string> value, @string usage) {
     return CommandLine.StringSliceP(name, "", value, usage);

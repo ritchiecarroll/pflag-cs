@@ -7,7 +7,6 @@ using sort = sort_package;
 using strings = strings_package;
 using go.encoding;
 using io = io_package;
-using static pflag_package;
 
 partial class pflag_package {
 
@@ -23,9 +22,7 @@ internal static ж<stringToStringValue> newStringToStringValue(map<@string, @str
     return ssv;
 }
 
-} partial class pflagᴛstringToStringValue {
-
-internal static error Set(this ref stringToStringValue s, @string val) {
+internal static error Set⁔(/*this*/ ref stringToStringValue s, @string val) {
     var ssᴷ = new stackAppend<@string>();
 
     slice<@string> ss = default;
@@ -67,11 +64,11 @@ internal static error Set(this ref stringToStringValue s, @string val) {
     return default;
 }
 
-internal static @string Type(this ref stringToStringValue s) {
+internal static @string Type⁔(/*this*/ ref stringToStringValue s) {
     return "stringToString";
 }
 
-internal static @string String(this ref stringToStringValue s) {
+internal static @string String⁔(/*this*/ ref stringToStringValue s) {
     var keysᴷ = new stackAppend<@string>();
     var recordsᴷ = new stackAppend<@string>();
 
@@ -96,8 +93,6 @@ internal static @string String(this ref stringToStringValue s) {
     return "["u8 + strings.TrimSpace(Ꮡbuf.String()) + "]"u8;
 }
 
-} partial class pflag_package {
-
 internal static (any, error) stringToStringConv(@string val) {
     val = strings.Trim(val, "[]");
     if (len(val) == 0) {
@@ -119,9 +114,7 @@ internal static (any, error) stringToStringConv(@string val) {
     return (@out, default);
 }
 
-} partial class pflagᴛFlagSet {
-
-public static (map<@string, @string>, error) GetStringToString(this ж<FlagSet> Ꮡf, @string name) {
+internal static (map<@string, @string>, error) GetStringToString⁔(/*this*/ ж<FlagSet> Ꮡf, @string name) {
     var (val, err) = Ꮡf.getFlagType(name, "stringToString", stringToStringConv);
     if (err != nil) {
         return (new map<@string, @string>{}, err);
@@ -129,39 +122,35 @@ public static (map<@string, @string>, error) GetStringToString(this ж<FlagSet> 
     return (val._<map<@string, @string>>(), default);
 }
 
-public static void StringToStringVar(this ж<FlagSet> Ꮡf, ж<map<@string, @string>> p, @string name, map<@string, @string> value, @string usage) {
+internal static partial void StringToStringVar⁔(/*this*/ ж<FlagSet> Ꮡf, ж<map<@string, @string>> p, @string name, map<@string, @string> value, @string usage) {
     Ꮡf.VarP(new stringToStringValueжValue(newStringToStringValue(value, p)), name, "", usage);
 }
 
-public static void StringToStringVarP(this ж<FlagSet> Ꮡf, ж<map<@string, @string>> p, @string name, @string shorthand, map<@string, @string> value, @string usage) {
+internal static partial void StringToStringVarP⁔(/*this*/ ж<FlagSet> Ꮡf, ж<map<@string, @string>> p, @string name, @string shorthand, map<@string, @string> value, @string usage) {
     Ꮡf.VarP(new stringToStringValueжValue(newStringToStringValue(value, p)), name, shorthand, usage);
 }
 
-} partial class pflag_package {
-
-public static void StringToStringVar(ж<map<@string, @string>> p, @string name, map<@string, @string> value, @string usage) {
-    CommandLine.VarP(new stringToStringValueжValue(newStringToStringValue(value, p)), name, "", usage);
+public static partial void StringToStringVar(ж<map<@string, @string>> p, @string name, map<@string, @string> value, @string usage) {
+    var evalᴛ1 = newStringToStringValue(value, p);
+    CommandLine.VarP(new stringToStringValueжValue(evalᴛ1), name, "", usage);
 }
 
-public static void StringToStringVarP(ж<map<@string, @string>> p, @string name, @string shorthand, map<@string, @string> value, @string usage) {
-    CommandLine.VarP(new stringToStringValueжValue(newStringToStringValue(value, p)), name, shorthand, usage);
+public static partial void StringToStringVarP(ж<map<@string, @string>> p, @string name, @string shorthand, map<@string, @string> value, @string usage) {
+    var evalᴛ1 = newStringToStringValue(value, p);
+    CommandLine.VarP(new stringToStringValueжValue(evalᴛ1), name, shorthand, usage);
 }
 
-} partial class pflagᴛFlagSet {
-
-public static ж<map<@string, @string>> StringToString(this ж<FlagSet> Ꮡf, @string name, map<@string, @string> value, @string usage) {
+internal static ж<map<@string, @string>> StringToString⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, map<@string, @string> value, @string usage) {
     ref var p = ref heap<map<@string, @string>>(new map<@string, @string>{}, out var Ꮡp);
     Ꮡf.StringToStringVarP(Ꮡp, name, "", value, usage);
     return Ꮡp;
 }
 
-public static ж<map<@string, @string>> StringToStringP(this ж<FlagSet> Ꮡf, @string name, @string shorthand, map<@string, @string> value, @string usage) {
+internal static ж<map<@string, @string>> StringToStringP⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, @string shorthand, map<@string, @string> value, @string usage) {
     ref var p = ref heap<map<@string, @string>>(new map<@string, @string>{}, out var Ꮡp);
     Ꮡf.StringToStringVarP(Ꮡp, name, shorthand, value, usage);
     return Ꮡp;
 }
-
-} partial class pflag_package {
 
 public static ж<map<@string, @string>> StringToString(@string name, map<@string, @string> value, @string usage) {
     return CommandLine.StringToStringP(name, "", value, usage);

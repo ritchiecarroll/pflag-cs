@@ -4,7 +4,6 @@ using bytes = bytes_package;
 using fmt = fmt_package;
 using strconv = strconv_package;
 using strings = strings_package;
-using static pflag_package;
 
 partial class pflag_package {
 
@@ -20,9 +19,7 @@ internal static ж<stringToIntValue> newStringToIntValue(map<@string, nint> val,
     return ssv;
 }
 
-} partial class pflagᴛstringToIntValue {
-
-internal static error Set(this ref stringToIntValue s, @string val) {
+internal static error Set⁔(/*this*/ ref stringToIntValue s, @string val) {
     var ss = strings.Split(val, ",");
     var @out = new map<@string, nint>(len(ss));
     foreach (var (_, pair) in range(ss)) {
@@ -47,11 +44,11 @@ internal static error Set(this ref stringToIntValue s, @string val) {
     return default;
 }
 
-internal static @string Type(this ref stringToIntValue s) {
+internal static @string Type⁔(/*this*/ ref stringToIntValue s) {
     return "stringToInt";
 }
 
-internal static @string String(this ref stringToIntValue s) {
+internal static @string String⁔(/*this*/ ref stringToIntValue s) {
     ref var buf = ref heap(new bytes.Buffer(), out var Ꮡbuf);
     nint i = 0;
     foreach (var (k, v) in s.value.ValueSlot) {
@@ -65,8 +62,6 @@ internal static @string String(this ref stringToIntValue s) {
     }
     return "["u8 + Ꮡbuf.String() + "]"u8;
 }
-
-} partial class pflag_package {
 
 internal static (any, error) stringToIntConv(@string val) {
     val = strings.Trim(val, "[]");
@@ -89,9 +84,7 @@ internal static (any, error) stringToIntConv(@string val) {
     return (@out, default);
 }
 
-} partial class pflagᴛFlagSet {
-
-public static (map<@string, nint>, error) GetStringToInt(this ж<FlagSet> Ꮡf, @string name) {
+internal static (map<@string, nint>, error) GetStringToInt⁔(/*this*/ ж<FlagSet> Ꮡf, @string name) {
     var (val, err) = Ꮡf.getFlagType(name, "stringToInt", stringToIntConv);
     if (err != nil) {
         return (new map<@string, nint>{}, err);
@@ -99,39 +92,35 @@ public static (map<@string, nint>, error) GetStringToInt(this ж<FlagSet> Ꮡf, 
     return (val._<map<@string, nint>>(), default);
 }
 
-public static void StringToIntVar(this ж<FlagSet> Ꮡf, ж<map<@string, nint>> p, @string name, map<@string, nint> value, @string usage) {
+internal static partial void StringToIntVar⁔(/*this*/ ж<FlagSet> Ꮡf, ж<map<@string, nint>> p, @string name, map<@string, nint> value, @string usage) {
     Ꮡf.VarP(new stringToIntValueжValue(newStringToIntValue(value, p)), name, "", usage);
 }
 
-public static void StringToIntVarP(this ж<FlagSet> Ꮡf, ж<map<@string, nint>> p, @string name, @string shorthand, map<@string, nint> value, @string usage) {
+internal static partial void StringToIntVarP⁔(/*this*/ ж<FlagSet> Ꮡf, ж<map<@string, nint>> p, @string name, @string shorthand, map<@string, nint> value, @string usage) {
     Ꮡf.VarP(new stringToIntValueжValue(newStringToIntValue(value, p)), name, shorthand, usage);
 }
 
-} partial class pflag_package {
-
-public static void StringToIntVar(ж<map<@string, nint>> p, @string name, map<@string, nint> value, @string usage) {
-    CommandLine.VarP(new stringToIntValueжValue(newStringToIntValue(value, p)), name, "", usage);
+public static partial void StringToIntVar(ж<map<@string, nint>> p, @string name, map<@string, nint> value, @string usage) {
+    var evalᴛ1 = newStringToIntValue(value, p);
+    CommandLine.VarP(new stringToIntValueжValue(evalᴛ1), name, "", usage);
 }
 
-public static void StringToIntVarP(ж<map<@string, nint>> p, @string name, @string shorthand, map<@string, nint> value, @string usage) {
-    CommandLine.VarP(new stringToIntValueжValue(newStringToIntValue(value, p)), name, shorthand, usage);
+public static partial void StringToIntVarP(ж<map<@string, nint>> p, @string name, @string shorthand, map<@string, nint> value, @string usage) {
+    var evalᴛ1 = newStringToIntValue(value, p);
+    CommandLine.VarP(new stringToIntValueжValue(evalᴛ1), name, shorthand, usage);
 }
 
-} partial class pflagᴛFlagSet {
-
-public static ж<map<@string, nint>> StringToInt(this ж<FlagSet> Ꮡf, @string name, map<@string, nint> value, @string usage) {
+internal static ж<map<@string, nint>> StringToInt⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, map<@string, nint> value, @string usage) {
     ref var p = ref heap<map<@string, nint>>(new map<@string, nint>{}, out var Ꮡp);
     Ꮡf.StringToIntVarP(Ꮡp, name, "", value, usage);
     return Ꮡp;
 }
 
-public static ж<map<@string, nint>> StringToIntP(this ж<FlagSet> Ꮡf, @string name, @string shorthand, map<@string, nint> value, @string usage) {
+internal static ж<map<@string, nint>> StringToIntP⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, @string shorthand, map<@string, nint> value, @string usage) {
     ref var p = ref heap<map<@string, nint>>(new map<@string, nint>{}, out var Ꮡp);
     Ꮡf.StringToIntVarP(Ꮡp, name, shorthand, value, usage);
     return Ꮡp;
 }
-
-} partial class pflag_package {
 
 public static ж<map<@string, nint>> StringToInt(@string name, map<@string, nint> value, @string usage) {
     return CommandLine.StringToIntP(name, "", value, usage);

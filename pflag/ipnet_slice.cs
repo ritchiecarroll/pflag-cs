@@ -4,7 +4,6 @@ using fmt = fmt_package;
 using io = io_package;
 using net = net_package;
 using strings = strings_package;
-using static pflag_package;
 
 partial class pflag_package {
 
@@ -20,9 +19,7 @@ internal static ж<ipNetSliceValue> newIPNetSliceValue(slice<net.IPNet> val, ж<
     return ipnsv;
 }
 
-} partial class pflagᴛipNetSliceValue {
-
-internal static error Set(this ref ipNetSliceValue s, @string val) {
+internal static error Set⁔(/*this*/ ref ipNetSliceValue s, @string val) {
     var rmQuote = strings.NewReplacer(@"""", "", @"'", "", "`", "");
 
     var (ipNetStrSlice, err) = readAsCSV(rmQuote.Replace(val));
@@ -50,24 +47,26 @@ internal static error Set(this ref ipNetSliceValue s, @string val) {
     return default;
 }
 
-internal static @string Type(this ref ipNetSliceValue s) {
+internal static @string Type⁔(/*this*/ ref ipNetSliceValue s) {
     return "ipNetSlice";
 }
 
-internal static @string String(this ref ipNetSliceValue s) {
+internal static @string String⁔(/*this*/ ref ipNetSliceValue s) {
     var ipNetStrSlice = new slice<@string>(len(s.value.ValueSlot));
-    foreach (var (i, vᴛ1) in range(s.value.ValueSlot)) {
+    {
+        nint i = default;
         ref var n = ref heap(new net.IPNet(), out var Ꮡn);
-        n = vᴛ1;
+        foreach (var (iᴛ1, vᴛ1) in range(s.value.ValueSlot)) {
+            i = iᴛ1;
+            n = vᴛ1;
 
-        ipNetStrSlice[i] = Ꮡn.String();
+            ipNetStrSlice[i] = Ꮡn.String();
+        }
     }
 
     var (@out, _) = writeAsCSV(ipNetStrSlice);
     return "["u8 + @out + "]"u8;
 }
-
-} partial class pflag_package {
 
 internal static (any, error) ipNetSliceConv(@string val) {
     val = strings.Trim(val, "[]");
@@ -86,9 +85,7 @@ internal static (any, error) ipNetSliceConv(@string val) {
     return (@out, default);
 }
 
-} partial class pflagᴛFlagSet {
-
-public static (slice<net.IPNet>, error) GetIPNetSlice(this ж<FlagSet> Ꮡf, @string name) {
+internal static (slice<net.IPNet>, error) GetIPNetSlice⁔(/*this*/ ж<FlagSet> Ꮡf, @string name) {
     var (val, err) = Ꮡf.getFlagType(name, "ipNetSlice", ipNetSliceConv);
     if (err != nil) {
         return (slice<net.IPNet>([]), err);
@@ -96,39 +93,35 @@ public static (slice<net.IPNet>, error) GetIPNetSlice(this ж<FlagSet> Ꮡf, @st
     return (val._<slice<net.IPNet>>(), default);
 }
 
-public static void IPNetSliceVar(this ж<FlagSet> Ꮡf, ж<slice<net.IPNet>> p, @string name, slice<net.IPNet> value, @string usage) {
+internal static partial void IPNetSliceVar⁔(/*this*/ ж<FlagSet> Ꮡf, ж<slice<net.IPNet>> p, @string name, slice<net.IPNet> value, @string usage) {
     Ꮡf.VarP(new ipNetSliceValueжValue(newIPNetSliceValue(value, p)), name, "", usage);
 }
 
-public static void IPNetSliceVarP(this ж<FlagSet> Ꮡf, ж<slice<net.IPNet>> p, @string name, @string shorthand, slice<net.IPNet> value, @string usage) {
+internal static partial void IPNetSliceVarP⁔(/*this*/ ж<FlagSet> Ꮡf, ж<slice<net.IPNet>> p, @string name, @string shorthand, slice<net.IPNet> value, @string usage) {
     Ꮡf.VarP(new ipNetSliceValueжValue(newIPNetSliceValue(value, p)), name, shorthand, usage);
 }
 
-} partial class pflag_package {
-
-public static void IPNetSliceVar(ж<slice<net.IPNet>> p, @string name, slice<net.IPNet> value, @string usage) {
-    CommandLine.VarP(new ipNetSliceValueжValue(newIPNetSliceValue(value, p)), name, "", usage);
+public static partial void IPNetSliceVar(ж<slice<net.IPNet>> p, @string name, slice<net.IPNet> value, @string usage) {
+    var evalᴛ1 = newIPNetSliceValue(value, p);
+    CommandLine.VarP(new ipNetSliceValueжValue(evalᴛ1), name, "", usage);
 }
 
-public static void IPNetSliceVarP(ж<slice<net.IPNet>> p, @string name, @string shorthand, slice<net.IPNet> value, @string usage) {
-    CommandLine.VarP(new ipNetSliceValueжValue(newIPNetSliceValue(value, p)), name, shorthand, usage);
+public static partial void IPNetSliceVarP(ж<slice<net.IPNet>> p, @string name, @string shorthand, slice<net.IPNet> value, @string usage) {
+    var evalᴛ1 = newIPNetSliceValue(value, p);
+    CommandLine.VarP(new ipNetSliceValueжValue(evalᴛ1), name, shorthand, usage);
 }
 
-} partial class pflagᴛFlagSet {
-
-public static ж<slice<net.IPNet>> IPNetSlice(this ж<FlagSet> Ꮡf, @string name, slice<net.IPNet> value, @string usage) {
+internal static ж<slice<net.IPNet>> IPNetSlice⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, slice<net.IPNet> value, @string usage) {
     ref var p = ref heap<slice<net.IPNet>>(slice<net.IPNet>([]), out var Ꮡp);
     Ꮡf.IPNetSliceVarP(Ꮡp, name, "", value, usage);
     return Ꮡp;
 }
 
-public static ж<slice<net.IPNet>> IPNetSliceP(this ж<FlagSet> Ꮡf, @string name, @string shorthand, slice<net.IPNet> value, @string usage) {
+internal static ж<slice<net.IPNet>> IPNetSliceP⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, @string shorthand, slice<net.IPNet> value, @string usage) {
     ref var p = ref heap<slice<net.IPNet>>(slice<net.IPNet>([]), out var Ꮡp);
     Ꮡf.IPNetSliceVarP(Ꮡp, name, shorthand, value, usage);
     return Ꮡp;
 }
-
-} partial class pflag_package {
 
 public static ж<slice<net.IPNet>> IPNetSlice(@string name, slice<net.IPNet> value, @string usage) {
     return CommandLine.IPNetSliceP(name, "", value, usage);

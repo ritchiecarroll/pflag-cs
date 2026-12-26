@@ -5,19 +5,16 @@ using hex = go.encoding.hex_package;
 using fmt = fmt_package;
 using strings = strings_package;
 using go.encoding;
-using static pflag_package;
 
 partial class pflag_package {
 
 partial struct bytesHexValue /*[]byte*/;
 
-} partial class pflagᴛbytesHexValue {
-
-internal static @string String(this bytesHexValue bytesHex) {
+internal static @string String⁔(/*this*/ bytesHexValue bytesHex) {
     return fmt.Sprintf("%X"u8, (slice<byte>)bytesHex);
 }
 
-internal static error Set(this ref bytesHexValue bytesHex, @string value) {
+internal static error Set⁔(/*this*/ ref bytesHexValue bytesHex, @string value) {
     var (bin, err) = hex.DecodeString(strings.TrimSpace(value));
 
     if (err != nil) {
@@ -29,11 +26,9 @@ internal static error Set(this ref bytesHexValue bytesHex, @string value) {
     return default;
 }
 
-internal static @string Type(this ref bytesHexValue _) {
+internal static @string Type⁔(/*this*/ ref bytesHexValue _) {
     return "bytesHex";
 }
-
-} partial class pflag_package {
 
 internal static ж<bytesHexValue> newBytesHexValue(slice<byte> val, ж<slice<byte>> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
@@ -52,9 +47,7 @@ internal static (any, error) bytesHexConv(@string sval) {
     return (default, fmt.Errorf("invalid string being converted to Bytes: %s %s"u8, sval, err));
 }
 
-} partial class pflagᴛFlagSet {
-
-public static (slice<byte>, error) GetBytesHex(this ж<FlagSet> Ꮡf, @string name) {
+internal static (slice<byte>, error) GetBytesHex⁔(/*this*/ ж<FlagSet> Ꮡf, @string name) {
     var (val, err) = Ꮡf.getFlagType(name, "bytesHex", bytesHexConv);
 
     if (err != nil) {
@@ -64,39 +57,35 @@ public static (slice<byte>, error) GetBytesHex(this ж<FlagSet> Ꮡf, @string na
     return (val._<slice<byte>>(), default);
 }
 
-public static void BytesHexVar(this ж<FlagSet> Ꮡf, ж<slice<byte>> p, @string name, slice<byte> value, @string usage) {
+internal static partial void BytesHexVar⁔(/*this*/ ж<FlagSet> Ꮡf, ж<slice<byte>> p, @string name, slice<byte> value, @string usage) {
     Ꮡf.VarP(new bytesHexValueжValue(newBytesHexValue(value, p)), name, "", usage);
 }
 
-public static void BytesHexVarP(this ж<FlagSet> Ꮡf, ж<slice<byte>> p, @string name, @string shorthand, slice<byte> value, @string usage) {
+internal static partial void BytesHexVarP⁔(/*this*/ ж<FlagSet> Ꮡf, ж<slice<byte>> p, @string name, @string shorthand, slice<byte> value, @string usage) {
     Ꮡf.VarP(new bytesHexValueжValue(newBytesHexValue(value, p)), name, shorthand, usage);
 }
 
-} partial class pflag_package {
-
-public static void BytesHexVar(ж<slice<byte>> p, @string name, slice<byte> value, @string usage) {
-    CommandLine.VarP(new bytesHexValueжValue(newBytesHexValue(value, p)), name, "", usage);
+public static partial void BytesHexVar(ж<slice<byte>> p, @string name, slice<byte> value, @string usage) {
+    var evalᴛ1 = newBytesHexValue(value, p);
+    CommandLine.VarP(new bytesHexValueжValue(evalᴛ1), name, "", usage);
 }
 
-public static void BytesHexVarP(ж<slice<byte>> p, @string name, @string shorthand, slice<byte> value, @string usage) {
-    CommandLine.VarP(new bytesHexValueжValue(newBytesHexValue(value, p)), name, shorthand, usage);
+public static partial void BytesHexVarP(ж<slice<byte>> p, @string name, @string shorthand, slice<byte> value, @string usage) {
+    var evalᴛ1 = newBytesHexValue(value, p);
+    CommandLine.VarP(new bytesHexValueжValue(evalᴛ1), name, shorthand, usage);
 }
 
-} partial class pflagᴛFlagSet {
-
-public static ж<slice<byte>> BytesHex(this ж<FlagSet> Ꮡf, @string name, slice<byte> value, @string usage) {
+internal static ж<slice<byte>> BytesHex⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, slice<byte> value, @string usage) {
     var p = @new<slice<byte>>();
     Ꮡf.BytesHexVarP(p, name, "", value, usage);
     return p;
 }
 
-public static ж<slice<byte>> BytesHexP(this ж<FlagSet> Ꮡf, @string name, @string shorthand, slice<byte> value, @string usage) {
+internal static ж<slice<byte>> BytesHexP⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, @string shorthand, slice<byte> value, @string usage) {
     var p = @new<slice<byte>>();
     Ꮡf.BytesHexVarP(p, name, shorthand, value, usage);
     return p;
 }
-
-} partial class pflag_package {
 
 public static ж<slice<byte>> BytesHex(@string name, slice<byte> value, @string usage) {
     return CommandLine.BytesHexP(name, "", value, usage);
@@ -108,14 +97,13 @@ public static ж<slice<byte>> BytesHexP(@string name, @string shorthand, slice<b
 
 partial struct bytesBase64Value /*[]byte*/;
 
-} partial class pflagᴛbytesBase64Value {
-
-internal static @string String(this bytesBase64Value bytesBase64) {
+internal static @string String⁔(/*this*/ bytesBase64Value bytesBase64) {
     return base64.StdEncoding.EncodeToString((slice<byte>)bytesBase64);
 }
 
-internal static error Set(this ref bytesBase64Value bytesBase64, @string value) {
-    var (bin, err) = base64.StdEncoding.DecodeString(strings.TrimSpace(value));
+internal static error Set⁔(/*this*/ ref bytesBase64Value bytesBase64, @string value) {
+    var evalᴛ1 = strings.TrimSpace(value);
+    var (bin, err) = base64.StdEncoding.DecodeString(evalᴛ1);
 
     if (err != nil) {
         return err;
@@ -126,11 +114,9 @@ internal static error Set(this ref bytesBase64Value bytesBase64, @string value) 
     return default;
 }
 
-internal static @string Type(this ref bytesBase64Value _) {
+internal static @string Type⁔(/*this*/ ref bytesBase64Value _) {
     return "bytesBase64";
 }
-
-} partial class pflag_package {
 
 internal static ж<bytesBase64Value> newBytesBase64Value(slice<byte> val, ж<slice<byte>> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
@@ -148,9 +134,7 @@ internal static (any, error) bytesBase64ValueConv(@string sval) {
     return (default, fmt.Errorf("invalid string being converted to Bytes: %s %s"u8, sval, err));
 }
 
-} partial class pflagᴛFlagSet {
-
-public static (slice<byte>, error) GetBytesBase64(this ж<FlagSet> Ꮡf, @string name) {
+internal static (slice<byte>, error) GetBytesBase64⁔(/*this*/ ж<FlagSet> Ꮡf, @string name) {
     var (val, err) = Ꮡf.getFlagType(name, "bytesBase64", bytesBase64ValueConv);
 
     if (err != nil) {
@@ -160,39 +144,35 @@ public static (slice<byte>, error) GetBytesBase64(this ж<FlagSet> Ꮡf, @string
     return (val._<slice<byte>>(), default);
 }
 
-public static void BytesBase64Var(this ж<FlagSet> Ꮡf, ж<slice<byte>> p, @string name, slice<byte> value, @string usage) {
+internal static partial void BytesBase64Var⁔(/*this*/ ж<FlagSet> Ꮡf, ж<slice<byte>> p, @string name, slice<byte> value, @string usage) {
     Ꮡf.VarP(new bytesBase64ValueжValue(newBytesBase64Value(value, p)), name, "", usage);
 }
 
-public static void BytesBase64VarP(this ж<FlagSet> Ꮡf, ж<slice<byte>> p, @string name, @string shorthand, slice<byte> value, @string usage) {
+internal static partial void BytesBase64VarP⁔(/*this*/ ж<FlagSet> Ꮡf, ж<slice<byte>> p, @string name, @string shorthand, slice<byte> value, @string usage) {
     Ꮡf.VarP(new bytesBase64ValueжValue(newBytesBase64Value(value, p)), name, shorthand, usage);
 }
 
-} partial class pflag_package {
-
-public static void BytesBase64Var(ж<slice<byte>> p, @string name, slice<byte> value, @string usage) {
-    CommandLine.VarP(new bytesBase64ValueжValue(newBytesBase64Value(value, p)), name, "", usage);
+public static partial void BytesBase64Var(ж<slice<byte>> p, @string name, slice<byte> value, @string usage) {
+    var evalᴛ1 = newBytesBase64Value(value, p);
+    CommandLine.VarP(new bytesBase64ValueжValue(evalᴛ1), name, "", usage);
 }
 
-public static void BytesBase64VarP(ж<slice<byte>> p, @string name, @string shorthand, slice<byte> value, @string usage) {
-    CommandLine.VarP(new bytesBase64ValueжValue(newBytesBase64Value(value, p)), name, shorthand, usage);
+public static partial void BytesBase64VarP(ж<slice<byte>> p, @string name, @string shorthand, slice<byte> value, @string usage) {
+    var evalᴛ1 = newBytesBase64Value(value, p);
+    CommandLine.VarP(new bytesBase64ValueжValue(evalᴛ1), name, shorthand, usage);
 }
 
-} partial class pflagᴛFlagSet {
-
-public static ж<slice<byte>> BytesBase64(this ж<FlagSet> Ꮡf, @string name, slice<byte> value, @string usage) {
+internal static ж<slice<byte>> BytesBase64⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, slice<byte> value, @string usage) {
     var p = @new<slice<byte>>();
     Ꮡf.BytesBase64VarP(p, name, "", value, usage);
     return p;
 }
 
-public static ж<slice<byte>> BytesBase64P(this ж<FlagSet> Ꮡf, @string name, @string shorthand, slice<byte> value, @string usage) {
+internal static ж<slice<byte>> BytesBase64P⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, @string shorthand, slice<byte> value, @string usage) {
     var p = @new<slice<byte>>();
     Ꮡf.BytesBase64VarP(p, name, shorthand, value, usage);
     return p;
 }
-
-} partial class pflag_package {
 
 public static ж<slice<byte>> BytesBase64(@string name, slice<byte> value, @string usage) {
     return CommandLine.BytesBase64P(name, "", value, usage);

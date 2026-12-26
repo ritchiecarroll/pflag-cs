@@ -3,7 +3,6 @@ namespace go.github.com.spf13;
 using io = io_package;
 using strconv = strconv_package;
 using strings = strings_package;
-using static pflag_package;
 
 partial class pflag_package {
 
@@ -19,9 +18,7 @@ internal static ж<boolSliceValue> newBoolSliceValue(slice<bool> val, ж<slice<b
     return bsv;
 }
 
-} partial class pflagᴛboolSliceValue {
-
-internal static error Set(this ref boolSliceValue s, @string val) {
+internal static error Set⁔(/*this*/ ref boolSliceValue s, @string val) {
     var rmQuote = strings.NewReplacer(@"""", "", @"'", "", "`", "");
 
     var (boolStrSlice, err) = readAsCSV(rmQuote.Replace(val));
@@ -49,11 +46,11 @@ internal static error Set(this ref boolSliceValue s, @string val) {
     return default;
 }
 
-internal static @string Type(this ref boolSliceValue s) {
+internal static @string Type⁔(/*this*/ ref boolSliceValue s) {
     return "boolSlice";
 }
 
-internal static @string String(this ref boolSliceValue s) {
+internal static @string String⁔(/*this*/ ref boolSliceValue s) {
     var boolStrSlice = new slice<@string>(len(s.value.ValueSlot));
     foreach (var (i, b) in range(s.value.ValueSlot)) {
         boolStrSlice[i] = strconv.FormatBool(b);
@@ -64,15 +61,15 @@ internal static @string String(this ref boolSliceValue s) {
     return "["u8 + @out + "]"u8;
 }
 
-internal static (bool, error) fromString(this ref boolSliceValue s, @string val) {
+internal static (bool, error) fromString⁔(/*this*/ ref boolSliceValue s, @string val) {
     return strconv.ParseBool(val);
 }
 
-internal static @string toString(this ref boolSliceValue s, bool val) {
+internal static @string toString⁔(/*this*/ ref boolSliceValue s, bool val) {
     return strconv.FormatBool(val);
 }
 
-internal static error Append(this ref boolSliceValue s, @string val) {
+internal static error Append⁔(/*this*/ ref boolSliceValue s, @string val) {
     var (i, err) = s.fromString(val);
     if (err != nil) {
         return err;
@@ -81,7 +78,7 @@ internal static error Append(this ref boolSliceValue s, @string val) {
     return default;
 }
 
-internal static error Replace(this ref boolSliceValue s, slice<@string> val) {
+internal static error Replace⁔(/*this*/ ref boolSliceValue s, slice<@string> val) {
     var @out = new slice<bool>(len(val));
     foreach (var (i, d) in range(val)) {
         error err = default;
@@ -94,15 +91,13 @@ internal static error Replace(this ref boolSliceValue s, slice<@string> val) {
     return default;
 }
 
-internal static slice<@string> GetSlice(this ref boolSliceValue s) {
+internal static slice<@string> GetSlice⁔(/*this*/ ref boolSliceValue s) {
     var @out = new slice<@string>(len(s.value.ValueSlot));
     foreach (var (i, d) in range(s.value.ValueSlot)) {
         @out[i] = s.toString(d);
     }
     return @out;
 }
-
-} partial class pflag_package {
 
 internal static (any, error) boolSliceConv(@string val) {
     val = strings.Trim(val, "[]");
@@ -121,9 +116,7 @@ internal static (any, error) boolSliceConv(@string val) {
     return (@out, default);
 }
 
-} partial class pflagᴛFlagSet {
-
-public static (slice<bool>, error) GetBoolSlice(this ж<FlagSet> Ꮡf, @string name) {
+internal static (slice<bool>, error) GetBoolSlice⁔(/*this*/ ж<FlagSet> Ꮡf, @string name) {
     var (val, err) = Ꮡf.getFlagType(name, "boolSlice", boolSliceConv);
     if (err != nil) {
         return (slice<bool>([]), err);
@@ -131,39 +124,35 @@ public static (slice<bool>, error) GetBoolSlice(this ж<FlagSet> Ꮡf, @string n
     return (val._<slice<bool>>(), default);
 }
 
-public static void BoolSliceVar(this ж<FlagSet> Ꮡf, ж<slice<bool>> p, @string name, slice<bool> value, @string usage) {
+internal static partial void BoolSliceVar⁔(/*this*/ ж<FlagSet> Ꮡf, ж<slice<bool>> p, @string name, slice<bool> value, @string usage) {
     Ꮡf.VarP(new boolSliceValueжValue(newBoolSliceValue(value, p)), name, "", usage);
 }
 
-public static void BoolSliceVarP(this ж<FlagSet> Ꮡf, ж<slice<bool>> p, @string name, @string shorthand, slice<bool> value, @string usage) {
+internal static partial void BoolSliceVarP⁔(/*this*/ ж<FlagSet> Ꮡf, ж<slice<bool>> p, @string name, @string shorthand, slice<bool> value, @string usage) {
     Ꮡf.VarP(new boolSliceValueжValue(newBoolSliceValue(value, p)), name, shorthand, usage);
 }
 
-} partial class pflag_package {
-
-public static void BoolSliceVar(ж<slice<bool>> p, @string name, slice<bool> value, @string usage) {
-    CommandLine.VarP(new boolSliceValueжValue(newBoolSliceValue(value, p)), name, "", usage);
+public static partial void BoolSliceVar(ж<slice<bool>> p, @string name, slice<bool> value, @string usage) {
+    var evalᴛ1 = newBoolSliceValue(value, p);
+    CommandLine.VarP(new boolSliceValueжValue(evalᴛ1), name, "", usage);
 }
 
-public static void BoolSliceVarP(ж<slice<bool>> p, @string name, @string shorthand, slice<bool> value, @string usage) {
-    CommandLine.VarP(new boolSliceValueжValue(newBoolSliceValue(value, p)), name, shorthand, usage);
+public static partial void BoolSliceVarP(ж<slice<bool>> p, @string name, @string shorthand, slice<bool> value, @string usage) {
+    var evalᴛ1 = newBoolSliceValue(value, p);
+    CommandLine.VarP(new boolSliceValueжValue(evalᴛ1), name, shorthand, usage);
 }
 
-} partial class pflagᴛFlagSet {
-
-public static ж<slice<bool>> BoolSlice(this ж<FlagSet> Ꮡf, @string name, slice<bool> value, @string usage) {
+internal static ж<slice<bool>> BoolSlice⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, slice<bool> value, @string usage) {
     ref var p = ref heap<slice<bool>>(slice<bool>([]), out var Ꮡp);
     Ꮡf.BoolSliceVarP(Ꮡp, name, "", value, usage);
     return Ꮡp;
 }
 
-public static ж<slice<bool>> BoolSliceP(this ж<FlagSet> Ꮡf, @string name, @string shorthand, slice<bool> value, @string usage) {
+internal static ж<slice<bool>> BoolSliceP⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, @string shorthand, slice<bool> value, @string usage) {
     ref var p = ref heap<slice<bool>>(slice<bool>([]), out var Ꮡp);
     Ꮡf.BoolSliceVarP(Ꮡp, name, shorthand, value, usage);
     return Ꮡp;
 }
-
-} partial class pflag_package {
 
 public static ж<slice<bool>> BoolSlice(@string name, slice<bool> value, @string usage) {
     return CommandLine.BoolSliceP(name, "", value, usage);

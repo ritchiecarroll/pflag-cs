@@ -3,7 +3,6 @@ namespace go.github.com.spf13;
 using fmt = fmt_package;
 using strings = strings_package;
 using time = time_package;
-using static pflag_package;
 
 partial class pflag_package {
 
@@ -22,9 +21,7 @@ internal static ж<timeValue> newTimeValue(time.Time val, ж<time.Time> Ꮡp, sl
     ));
 }
 
-} partial class pflagᴛtimeValue {
-
-internal static error Set(this ref timeValue d, @string s) {
+internal static error Set⁔(/*this*/ ref timeValue d, @string s) {
     s = strings.TrimSpace(s);
     foreach (var (_, f) in range(d.formats)) {
         var (v, err) = time.Parse(f, s);
@@ -46,11 +43,11 @@ internal static error Set(this ref timeValue d, @string s) {
     return fmt.Errorf("invalid time format `%s` must be one of: %s"u8, s, formatsString);
 }
 
-internal static @string Type(this ref timeValue d) {
+internal static @string Type⁔(/*this*/ ref timeValue d) {
     return "time";
 }
 
-internal static @string String(this ref timeValue d) {
+internal static @string String⁔(/*this*/ ref timeValue d) {
     if (d.Time.IsZero()) {
         return "";
     } else {
@@ -58,9 +55,7 @@ internal static @string String(this ref timeValue d) {
     }
 }
 
-} partial class pflagᴛFlagSet {
-
-public static (time.Time, error) GetTime(this ж<FlagSet> Ꮡf, @string name) {
+internal static partial (time.Time, error) GetTime⁔(/*this*/ ж<FlagSet> Ꮡf, @string name) {
     var flag = Ꮡf.Lookup(name);
     if (flag == nil) {
         var err = fmt.Errorf("flag accessed but not defined: %s"u8, name);
@@ -80,37 +75,32 @@ public static (time.Time, error) GetTime(this ж<FlagSet> Ꮡf, @string name) {
     return (val.Time.Value, default);
 }
 
-public static void TimeVar(this ж<FlagSet> Ꮡf, ж<time.Time> p, @string name, time.Time value, slice<@string> formats, @string usage) {
+internal static partial void TimeVar⁔(/*this*/ ж<FlagSet> Ꮡf, ж<time.Time> p, @string name, time.Time value, slice<@string> formats, @string usage) {
     Ꮡf.TimeVarP(p, name, "", value, formats, usage);
 }
 
-public static void TimeVarP(this ж<FlagSet> Ꮡf, ж<time.Time> p, @string name, @string shorthand, time.Time value, slice<@string> formats, @string usage) {
+internal static partial void TimeVarP⁔(/*this*/ ж<FlagSet> Ꮡf, ж<time.Time> p, @string name, @string shorthand, time.Time value, slice<@string> formats, @string usage) {
     Ꮡf.VarP(new timeValueжValue(newTimeValue(value, p, formats)), name, shorthand, usage);
 }
 
-} partial class pflag_package {
-
-public static void TimeVar(ж<time.Time> p, @string name, time.Time value, slice<@string> formats, @string usage) {
+public static partial void TimeVar(ж<time.Time> p, @string name, time.Time value, slice<@string> formats, @string usage) {
     CommandLine.TimeVarP(p, name, "", value, formats, usage);
 }
 
-public static void TimeVarP(ж<time.Time> p, @string name, @string shorthand, time.Time value, slice<@string> formats, @string usage) {
-    CommandLine.VarP(new timeValueжValue(newTimeValue(value, p, formats)), name, shorthand, usage);
+public static partial void TimeVarP(ж<time.Time> p, @string name, @string shorthand, time.Time value, slice<@string> formats, @string usage) {
+    var evalᴛ1 = newTimeValue(value, p, formats);
+    CommandLine.VarP(new timeValueжValue(evalᴛ1), name, shorthand, usage);
 }
 
-} partial class pflagᴛFlagSet {
-
-public static ж<time.Time> Time(this ж<FlagSet> Ꮡf, @string name, time.Time value, slice<@string> formats, @string usage) {
+internal static ж<time.Time> Time⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, time.Time value, slice<@string> formats, @string usage) {
     return Ꮡf.TimeP(name, "", value, formats, usage);
 }
 
-public static ж<time.Time> TimeP(this ж<FlagSet> Ꮡf, @string name, @string shorthand, time.Time value, slice<@string> formats, @string usage) {
+internal static ж<time.Time> TimeP⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, @string shorthand, time.Time value, slice<@string> formats, @string usage) {
     var p = @new<time.Time>();
     Ꮡf.TimeVarP(p, name, shorthand, value, formats, usage);
     return p;
 }
-
-} partial class pflag_package {
 
 public static ж<time.Time> Time(@string name, time.Time value, slice<@string> formats, @string usage) {
     return CommandLine.TimeP(name, "", value, formats, usage);

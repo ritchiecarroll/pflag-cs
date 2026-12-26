@@ -14,8 +14,8 @@ using io = io_package;
 using os = os_package;
 using sort = sort_package;
 using strings = strings_package;
+using System.Runtime.CompilerServices;
 using flag = flag_package;
-using static pflag_package;
 
 partial class pflag_package {
 
@@ -97,9 +97,7 @@ internal static slice<ж<Flag>> sortFlags(map<NormalizedName, ж<Flag>> flags) {
     return result;
 }
 
-} partial class pflagᴛFlagSet {
-
-public static void SetNormalizeFunc(this ж<FlagSet> Ꮡf, Func<ж<FlagSet>, @string, NormalizedName> n) {
+internal static void SetNormalizeFunc⁔(/*this*/ ж<FlagSet> Ꮡf, Func<ж<FlagSet>, @string, NormalizedName> n) {
     ref var f = ref Ꮡf.DerefOrNull();
 
     f.normalizeNameFunc = n;
@@ -119,36 +117,36 @@ public static void SetNormalizeFunc(this ж<FlagSet> Ꮡf, Func<ж<FlagSet>, @st
     }
 }
 
-public static Func<ж<FlagSet>, @string, NormalizedName> GetNormalizeFunc(this ref FlagSet f) {
+internal static Func<ж<FlagSet>, @string, NormalizedName> GetNormalizeFunc⁔(/*this*/ ref FlagSet f) {
     if (f.normalizeNameFunc != nil) {
         return f.normalizeNameFunc;
     }
-    return (ж<FlagSet> fΔ1, @string name) => (NormalizedName)name;
+    return [GoFunc("(*FlagSet).GetNormalizeFunc.func1")] (ж<FlagSet> fΔ1, @string name) => (NormalizedName)name;
 }
 
-internal static NormalizedName normalizeFlagName(this ж<FlagSet> Ꮡf, @string name) {
+internal static partial NormalizedName normalizeFlagName⁔(/*this*/ ж<FlagSet> Ꮡf, @string name) {
     ref var f = ref Ꮡf.DerefOrNull();
 
     var n = f.GetNormalizeFunc();
     return n(Ꮡf, name);
 }
 
-public static io.Writer Output(this ref FlagSet f) {
+internal static io.Writer Output⁔(/*this*/ ref FlagSet f) {
     if (f.output == nil) {
         return new os.FileжWriter(os.Stderr);
     }
     return f.output;
 }
 
-public static @string Name(this ref FlagSet f) {
+internal static @string Name⁔(/*this*/ ref FlagSet f) {
     return f.name;
 }
 
-public static void SetOutput(this ref FlagSet f, io.Writer output) {
+internal static void SetOutput⁔(/*this*/ ref FlagSet f, io.Writer output) {
     f.output = output;
 }
 
-public static void VisitAll(this ref FlagSet f, Action<ж<Flag>> fn) {
+internal static void VisitAll⁔(/*this*/ ref FlagSet f, Action<ж<Flag>> fn) {
     if (len(f.formal) == 0) {
         return;
     }
@@ -168,11 +166,11 @@ public static void VisitAll(this ref FlagSet f, Action<ж<Flag>> fn) {
     }
 }
 
-public static bool HasFlags(this ref FlagSet f) {
+internal static bool HasFlags⁔(/*this*/ ref FlagSet f) {
     return len(f.formal) > 0;
 }
 
-public static bool HasAvailableFlags(this ref FlagSet f) {
+internal static bool HasAvailableFlags⁔(/*this*/ ref FlagSet f) {
     foreach (var (_, flag) in f.formal) {
         if (!flag.Hidden) {
             return true;
@@ -181,15 +179,11 @@ public static bool HasAvailableFlags(this ref FlagSet f) {
     return false;
 }
 
-} partial class pflag_package {
-
 public static void VisitAll(Action<ж<Flag>> fn) {
     CommandLine.VisitAll(fn);
 }
 
-} partial class pflagᴛFlagSet {
-
-public static void Visit(this ref FlagSet f, Action<ж<Flag>> fn) {
+internal static void Visit⁔(/*this*/ ref FlagSet f, Action<ж<Flag>> fn) {
     if (len(f.actual) == 0) {
         return;
     }
@@ -209,21 +203,17 @@ public static void Visit(this ref FlagSet f, Action<ж<Flag>> fn) {
     }
 }
 
-} partial class pflag_package {
-
 public static void Visit(Action<ж<Flag>> fn) {
     CommandLine.Visit(fn);
 }
 
-} partial class pflagᴛFlagSet {
-
-public static ж<Flag> Lookup(this ж<FlagSet> Ꮡf, @string name) {
+internal static ж<Flag> Lookup⁔(/*this*/ ж<FlagSet> Ꮡf, @string name) {
     ref var f = ref Ꮡf.DerefOrNull();
 
     return f.lookup(Ꮡf.normalizeFlagName(name));
 }
 
-public static ж<Flag> ShorthandLookup(this ref FlagSet f, @string name) {
+internal static ж<Flag> ShorthandLookup⁔(/*this*/ ref FlagSet f, @string name) {
     if (name == ""u8) {
         return default;
     }
@@ -236,11 +226,11 @@ public static ж<Flag> ShorthandLookup(this ref FlagSet f, @string name) {
     return f.shorthands[c];
 }
 
-internal static ж<Flag> lookup(this ref FlagSet f, NormalizedName name) {
+internal static ж<Flag> lookup⁔(/*this*/ ref FlagSet f, NormalizedName name) {
     return f.formal[name];
 }
 
-internal static (any, error) getFlagType(this ж<FlagSet> Ꮡf, @string name, @string ftype, Func<@string, (any, error)> convFunc) {
+internal static partial (any, error) getFlagType⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, @string ftype, Func<@string, (any, error)> convFunc) {
     var flag = Ꮡf.Lookup(name);
     if (flag == nil) {
         var errΔ1 = Ꮡ(new NotExistError(name: name, messageType: flagNotDefinedMessage));
@@ -260,11 +250,11 @@ internal static (any, error) getFlagType(this ж<FlagSet> Ꮡf, @string name, @s
     return (result, default);
 }
 
-public static nint ArgsLenAtDash(this ref FlagSet f) {
+internal static nint ArgsLenAtDash⁔(/*this*/ ref FlagSet f) {
     return f.argsLenAtDash;
 }
 
-public static error MarkDeprecated(this ж<FlagSet> Ꮡf, @string name, @string usageMessage) {
+internal static error MarkDeprecated⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, @string usageMessage) {
     var flag = Ꮡf.Lookup(name);
     if (flag == nil) {
         return new NotExistErrorжerror(Ꮡ(new NotExistError(name: name, messageType: flagNotExistMessage)));
@@ -277,7 +267,7 @@ public static error MarkDeprecated(this ж<FlagSet> Ꮡf, @string name, @string 
     return default;
 }
 
-public static error MarkShorthandDeprecated(this ж<FlagSet> Ꮡf, @string name, @string usageMessage) {
+internal static error MarkShorthandDeprecated⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, @string usageMessage) {
     var flag = Ꮡf.Lookup(name);
     if (flag == nil) {
         return new NotExistErrorжerror(Ꮡ(new NotExistError(name: name, messageType: flagNotExistMessage)));
@@ -289,7 +279,7 @@ public static error MarkShorthandDeprecated(this ж<FlagSet> Ꮡf, @string name,
     return default;
 }
 
-public static error MarkHidden(this ж<FlagSet> Ꮡf, @string name) {
+internal static error MarkHidden⁔(/*this*/ ж<FlagSet> Ꮡf, @string name) {
     var flag = Ꮡf.Lookup(name);
     if (flag == nil) {
         return new NotExistErrorжerror(Ꮡ(new NotExistError(name: name, messageType: flagNotExistMessage)));
@@ -297,8 +287,6 @@ public static error MarkHidden(this ж<FlagSet> Ꮡf, @string name) {
     flag.Hidden = true;
     return default;
 }
-
-} partial class pflag_package {
 
 public static ж<Flag> Lookup(@string name) {
     return CommandLine.Lookup(name);
@@ -308,9 +296,7 @@ public static ж<Flag> ShorthandLookup(@string name) {
     return CommandLine.ShorthandLookup(name);
 }
 
-} partial class pflagᴛFlagSet {
-
-public static error Set(this ж<FlagSet> Ꮡf, @string name, @string value) {
+internal static partial error Set⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, @string value) {
     ref var f = ref Ꮡf.DerefOrNull();
 
     NormalizedName normalName = Ꮡf.normalizeFlagName(name);
@@ -344,7 +330,7 @@ public static error Set(this ж<FlagSet> Ꮡf, @string name, @string value) {
     return default;
 }
 
-public static error SetAnnotation(this ж<FlagSet> Ꮡf, @string name, @string key, slice<@string> values) {
+internal static error SetAnnotation⁔(/*this*/ ж<FlagSet> Ꮡf, @string name, @string key, slice<@string> values) {
     ref var f = ref Ꮡf.DerefOrNull();
 
     NormalizedName normalName = Ꮡf.normalizeFlagName(name);
@@ -359,7 +345,7 @@ public static error SetAnnotation(this ж<FlagSet> Ꮡf, @string name, @string k
     return default;
 }
 
-public static bool Changed(this ж<FlagSet> Ꮡf, @string name) {
+internal static bool Changed⁔(/*this*/ ж<FlagSet> Ꮡf, @string name) {
     var flag = Ꮡf.Lookup(name);
     if (flag == nil) {
         return false;
@@ -367,22 +353,16 @@ public static bool Changed(this ж<FlagSet> Ꮡf, @string name) {
     return flag.Changed;
 }
 
-} partial class pflag_package {
-
-public static error Set(@string name, @string value) {
+public static partial error Set(@string name, @string value) {
     return CommandLine.Set(name, value);
 }
 
-} partial class pflagᴛFlagSet {
-
-public static void PrintDefaults(this ref FlagSet f) {
+internal static void PrintDefaults⁔(/*this*/ ref FlagSet f) {
     @string usages = f.FlagUsages();
     fmt.Fprint(f.Output(), usages);
 }
 
-} partial class pflagᴛFlag {
-
-internal static bool defaultIsZeroValue(this ref Flag f) {
+internal static bool defaultIsZeroValue⁔(/*this*/ ref Flag f) {
     switch (f.Value.type()) {
     case {} ᴛ0 when ᴛ0._<boolFlag>(out var _): {
         return f.DefValue == "false"u8 || f.DefValue == ""u8;
@@ -437,8 +417,6 @@ internal static bool defaultIsZeroValue(this ref Flag f) {
     }}
 
 }
-
-} partial class pflag_package {
 
 public static (@string name, @string usage) UnquoteUsage(ж<Flag> Ꮡflag) {
     @string name = default;
@@ -524,8 +502,7 @@ internal static @string wrap(nint i, nint w, @string s) {
 
     nint wrap = w - i;
 
-    @string r = default;
-    @string l = default;
+    @string r = default, l = default;
 
     if (wrap < 24) {
         i = 16;
@@ -552,15 +529,13 @@ internal static @string wrap(nint i, nint w, @string s) {
     return r;
 }
 
-} partial class pflagᴛFlagSet {
-
-public static @string FlagUsagesWrapped(this ref FlagSet f, nint cols) {
+internal static @string FlagUsagesWrapped⁔(/*this*/ ref FlagSet f, nint cols) {
     var buf = @new<bytes.Buffer>();
 
     ref var lines = ref heap<slice<@string>>(new slice<@string>(0, len(f.formal)), out var Ꮡlines);
 
     nint maxlen = 0;
-    f.VisitAll((ж<Flag> flag) => {
+    f.VisitAll([GoFunc("(*FlagSet).FlagUsagesWrapped.func1")] (ж<Flag> flag) => {
         if (flag.Hidden) {
             return;
         }
@@ -631,11 +606,9 @@ public static @string FlagUsagesWrapped(this ref FlagSet f, nint cols) {
     return buf.String();
 }
 
-public static @string FlagUsages(this ref FlagSet f) {
+internal static @string FlagUsages⁔(/*this*/ ref FlagSet f) {
     return f.FlagUsagesWrapped(0);
 }
-
-} partial class pflag_package {
 
 public static void PrintDefaults() {
     CommandLine.PrintDefaults();
@@ -648,58 +621,40 @@ internal static void defaultUsage(ж<FlagSet> Ꮡf) {
     f.PrintDefaults();
 }
 
-[GoLazy] partial class lazyᴛUsage { public static readonly ж<Action> ᏑUsage = new StaticBox<Action>(() => {
+[GoLazy] partial class lazyᴛUsage { public static readonly ж<Action> ᏑUsage = new StaticBox<Action>([GoFunc("init.func1")] () => {
     fmt.Fprintf(new os.FileжWriter(os.Stderr), "Usage of %s:\n"u8, os.Args[0]);
     PrintDefaults();
 }); }
 public static ref Action Usage => ref ((StaticBox<Action>)ᏑUsage).ValueSlot;
 
-} partial class pflagᴛFlagSet {
-
-public static nint NFlag(this ref FlagSet f) { return len(f.actual); }
-
-} partial class pflag_package {
+internal static nint NFlag⁔(/*this*/ ref FlagSet f) { return len(f.actual); }
 
 public static nint NFlag() { return len(CommandLine.actual); }
 
-} partial class pflagᴛFlagSet {
-
-public static @string Arg(this ref FlagSet f, nint i) {
+internal static @string Arg⁔(/*this*/ ref FlagSet f, nint i) {
     if (i < 0 || i >= len(f.args)) {
         return "";
     }
     return f.args[i];
 }
 
-} partial class pflag_package {
-
 public static @string Arg(nint i) {
     return CommandLine.Arg(i);
 }
 
-} partial class pflagᴛFlagSet {
-
-public static nint NArg(this ref FlagSet f) { return len(f.args); }
-
-} partial class pflag_package {
+internal static nint NArg⁔(/*this*/ ref FlagSet f) { return len(f.args); }
 
 public static nint NArg() { return len(CommandLine.args); }
 
-} partial class pflagᴛFlagSet {
-
-public static slice<@string> Args(this ref FlagSet f) { return f.args; }
-
-} partial class pflag_package {
+internal static slice<@string> Args⁔(/*this*/ ref FlagSet f) { return f.args; }
 
 public static slice<@string> Args() { return CommandLine.args; }
 
-} partial class pflagᴛFlagSet {
-
-public static void Var(this ж<FlagSet> Ꮡf, Value value, @string name, @string usage) {
+internal static partial void Var⁔(/*this*/ ж<FlagSet> Ꮡf, Value value, @string name, @string usage) {
     Ꮡf.VarP(value, name, "", usage);
 }
 
-public static ж<Flag> VarPF(this ж<FlagSet> Ꮡf, Value value, @string name, @string shorthand, @string usage) {
+internal static partial ж<Flag> VarPF⁔(/*this*/ ж<FlagSet> Ꮡf, Value value, @string name, @string shorthand, @string usage) {
     var flag = Ꮡ(new Flag(
         Name: name,
         Shorthand: shorthand,
@@ -711,11 +666,11 @@ public static ж<Flag> VarPF(this ж<FlagSet> Ꮡf, Value value, @string name, @
     return flag;
 }
 
-public static void VarP(this ж<FlagSet> Ꮡf, Value value, @string name, @string shorthand, @string usage) {
+internal static partial void VarP⁔(/*this*/ ж<FlagSet> Ꮡf, Value value, @string name, @string shorthand, @string usage) {
     Ꮡf.VarPF(value, name, shorthand, usage);
 }
 
-public static void AddFlag(this ж<FlagSet> Ꮡf, ж<Flag> Ꮡflag) {
+internal static void AddFlag⁔(/*this*/ ж<FlagSet> Ꮡf, ж<Flag> Ꮡflag) {
     ref var f = ref Ꮡf.DerefOrNull();
     ref var flag = ref Ꮡflag.DerefOrNull();
 
@@ -756,32 +711,28 @@ public static void AddFlag(this ж<FlagSet> Ꮡf, ж<Flag> Ꮡflag) {
     f.shorthands[c] = Ꮡflag;
 }
 
-public static void AddFlagSet(this ж<FlagSet> Ꮡf, ж<FlagSet> ᏑnewSet) {
+internal static void AddFlagSet⁔(/*this*/ ж<FlagSet> Ꮡf, ж<FlagSet> ᏑnewSet) {
     ref var newSet = ref ᏑnewSet.DerefOrNull();
 
     if (ᏑnewSet == nil) {
         return;
     }
-    newSet.VisitAll((ж<Flag> flag) => {
+    newSet.VisitAll([GoFunc("(*FlagSet).AddFlagSet.func1")] (ж<Flag> flag) => {
         if (Ꮡf.Lookup(flag.Name) == nil) {
             Ꮡf.AddFlag(flag);
         }
     });
 }
 
-} partial class pflag_package {
-
-public static void Var(Value value, @string name, @string usage) {
+public static partial void Var(Value value, @string name, @string usage) {
     CommandLine.VarP(value, name, "", usage);
 }
 
-public static void VarP(Value value, @string name, @string shorthand, @string usage) {
+public static partial void VarP(Value value, @string name, @string shorthand, @string usage) {
     CommandLine.VarP(value, name, shorthand, usage);
 }
 
-} partial class pflagᴛFlagSet {
-
-internal static error fail(this ж<FlagSet> Ꮡf, error err) {
+internal static error fail⁔(/*this*/ ж<FlagSet> Ꮡf, error err) {
     ref var f = ref Ꮡf.DerefOrNull();
 
     if (f.errorHandling != ContinueOnError) {
@@ -790,7 +741,7 @@ internal static error fail(this ж<FlagSet> Ꮡf, error err) {
     return err;
 }
 
-internal static void usage(this ж<FlagSet> Ꮡf) {
+internal static partial void usage⁔(/*this*/ ж<FlagSet> Ꮡf) {
     ref var f = ref Ꮡf.DerefOrNull();
 
     if (Ꮡf == CommandLine) {
@@ -801,8 +752,6 @@ internal static void usage(this ж<FlagSet> Ꮡf) {
         f.Usage();
     }
 }
-
-} partial class pflag_package {
 
 internal static slice<@string> stripUnknownFlagValue(slice<@string> args) {
     if (len(args) == 0) {
@@ -820,9 +769,7 @@ internal static slice<@string> stripUnknownFlagValue(slice<@string> args) {
     return default;
 }
 
-} partial class pflagᴛFlagSet {
-
-internal static (slice<@string> a, error err) parseLongArg(this ж<FlagSet> Ꮡf, @string s, slice<@string> args, Func<ж<Flag>, @string, error> fn) {
+internal static (slice<@string> a, error err) parseLongArg⁔(/*this*/ ж<FlagSet> Ꮡf, @string s, slice<@string> args, parseFunc fn) {
     slice<@string> a = default;
     error err = default;
     ref var f = ref Ꮡf.DerefOrNull();
@@ -836,7 +783,8 @@ internal static (slice<@string> a, error err) parseLongArg(this ж<FlagSet> Ꮡf
 
     var split = strings.SplitN(name, "=", 2);
     name = split[0];
-    var (flag, exists) = f.formal[Ꮡf.normalizeFlagName(name), ꟷ];
+    var evalᴛ1 = Ꮡf.normalizeFlagName(name);
+    var (flag, exists) = f.formal[evalᴛ1, ꟷ];
 
     if (!exists) {
         var matchᴛ1 = false;
@@ -885,7 +833,7 @@ internal static (slice<@string> a, error err) parseLongArg(this ж<FlagSet> Ꮡf
     return (a, err);
 }
 
-internal static (@string outShorts, slice<@string> outArgs, error err) parseSingleShortArg(this ж<FlagSet> Ꮡf, @string shorthands, slice<@string> args, Func<ж<Flag>, @string, error> fn) {
+internal static (@string outShorts, slice<@string> outArgs, error err) parseSingleShortArg⁔(/*this*/ ж<FlagSet> Ꮡf, @string shorthands, slice<@string> args, parseFunc fn) {
     @string outShorts = default;
     slice<@string> outArgs = default;
     error err = default;
@@ -964,7 +912,7 @@ internal static (@string outShorts, slice<@string> outArgs, error err) parseSing
     return (outShorts, outArgs, err);
 }
 
-internal static (slice<@string> a, error err) parseShortArg(this ж<FlagSet> Ꮡf, @string s, slice<@string> args, Func<ж<Flag>, @string, error> fn) {
+internal static (slice<@string> a, error err) parseShortArg⁔(/*this*/ ж<FlagSet> Ꮡf, @string s, slice<@string> args, parseFunc fn) {
     slice<@string> a = default;
     error err = default;
 
@@ -981,7 +929,7 @@ internal static (slice<@string> a, error err) parseShortArg(this ж<FlagSet> Ꮡ
     return (a, err);
 }
 
-internal static error /*err*/ parseArgs(this ж<FlagSet> Ꮡf, slice<@string> args, Func<ж<Flag>, @string, error> fn) {
+internal static error /*err*/ parseArgs⁔(/*this*/ ж<FlagSet> Ꮡf, slice<@string> args, parseFunc fn) {
     error err = default;
     ref var f = ref Ꮡf.DerefOrNull();
 
@@ -1015,7 +963,7 @@ internal static error /*err*/ parseArgs(this ж<FlagSet> Ꮡf, slice<@string> ar
     return err;
 }
 
-public static error Parse(this ж<FlagSet> Ꮡf, slice<@string> arguments) {
+internal static error Parse⁔(/*this*/ ж<FlagSet> Ꮡf, slice<@string> arguments) {
     ref var f = ref Ꮡf.DerefOrNull();
 
     if (f.addedGoFlagSets != nil) {
@@ -1031,9 +979,9 @@ public static error Parse(this ж<FlagSet> Ꮡf, slice<@string> arguments) {
         return default;
     }
 
-    var set = (ж<Flag> flag, @string value) => Ꮡf.Set(flag.Name, value);
+    var set = [MethodImpl(MethodImplOptions.NoInlining), GoFunc("(*FlagSet).Parse.func1")] (ж<Flag> flag, @string value) => Ꮡf.Set(flag.Name, value);
 
-    var err = Ꮡf.parseArgs(arguments, set);
+    var err = Ꮡf.parseArgs(arguments, (set is {} fnᴛ1 ? new parseFunc(fnᴛ1) : null));
     if (err != nil) {
         switch (f.errorHandling) {
         case var ᴛ when ᴛ == ContinueOnError: {
@@ -1056,19 +1004,15 @@ public static error Parse(this ж<FlagSet> Ꮡf, slice<@string> arguments) {
     return default;
 }
 
-} partial class pflag_package {
+internal delegate error parseFunc(ж<Flag> flag, @string value);
 
-// type parseFunc is a methodless func type — rendered inline as its base delegate
-
-} partial class pflagᴛFlagSet {
-
-public static error ParseAll(this ж<FlagSet> Ꮡf, slice<@string> arguments, Func<ж<Flag>, @string, error> fn) {
+internal static error ParseAll⁔(/*this*/ ж<FlagSet> Ꮡf, slice<@string> arguments, Func<ж<Flag>, @string, error> fn) {
     ref var f = ref Ꮡf.DerefOrNull();
 
     f.parsed = true;
     f.args = new slice<@string>(0, len(arguments));
 
-    var err = Ꮡf.parseArgs(arguments, fn);
+    var err = Ꮡf.parseArgs(arguments, (fn is {} fnᴛ1 ? new parseFunc(fnᴛ1) : null));
     if (err != nil) {
         switch (f.errorHandling) {
         case var ᴛ when ᴛ == ContinueOnError: {
@@ -1091,11 +1035,9 @@ public static error ParseAll(this ж<FlagSet> Ꮡf, slice<@string> arguments, Fu
     return default;
 }
 
-public static bool Parsed(this ref FlagSet f) {
+internal static bool Parsed⁔(/*this*/ ref FlagSet f) {
     return f.parsed;
 }
-
-} partial class pflag_package {
 
 public static void Parse() {
     CommandLine.Parse(os.Args[1..]);
@@ -1126,16 +1068,14 @@ public static ж<FlagSet> NewFlagSet(@string name, ErrorHandling errorHandling) 
     return f;
 }
 
-} partial class pflagᴛFlagSet {
-
-public static void SetInterspersed(this ref FlagSet f, bool interspersed) {
+internal static void SetInterspersed⁔(/*this*/ ref FlagSet f, bool interspersed) {
     f.interspersed = interspersed;
 }
 
-public static void Init(this ref FlagSet f, @string name, ErrorHandling errorHandling) {
+internal static void Init⁔(/*this*/ ref FlagSet f, @string name, ErrorHandling errorHandling) {
     f.name = name;
     f.errorHandling = errorHandling;
     f.argsLenAtDash = -1;
 }
 
-} // end pflagᴛFlagSet
+} // end pflag_package
