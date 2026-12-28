@@ -28,7 +28,8 @@ internal static error Set⁔(/*this*/ ref stringToInt64Value s, @string val) {
             return fmt.Errorf("%s must be formatted as key=value"u8, pair);
         }
         error err = default;
-        (@out[kv[0]], err) = strconv.ParseInt(kv[1], 10, 64);
+        var (ᴛ1, ᴛ2) = strconv.ParseInt(kv[1], 10, 64);
+        (@out[kv[0]], err) = (ᴛ1, ᴛ2);
         if (err != nil) {
             return err;
         }
@@ -76,7 +77,8 @@ internal static (any, error) stringToInt64Conv(@string val) {
             return (default, fmt.Errorf("%s must be formatted as key=value"u8, pair));
         }
         error err = default;
-        (@out[kv[0]], err) = strconv.ParseInt(kv[1], 10, 64);
+        var (ᴛ3, ᴛ4) = strconv.ParseInt(kv[1], 10, 64);
+        (@out[kv[0]], err) = (ᴛ3, ᴛ4);
         if (err != nil) {
             return (default, err);
         }

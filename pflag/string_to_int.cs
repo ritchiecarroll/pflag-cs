@@ -28,7 +28,8 @@ internal static error Set⁔(/*this*/ ref stringToIntValue s, @string val) {
             return fmt.Errorf("%s must be formatted as key=value"u8, pair);
         }
         error err = default;
-        (@out[kv[0]], err) = strconv.Atoi(kv[1]);
+        var (ᴛ1, ᴛ2) = strconv.Atoi(kv[1]);
+        (@out[kv[0]], err) = (ᴛ1, ᴛ2);
         if (err != nil) {
             return err;
         }
@@ -76,7 +77,8 @@ internal static (any, error) stringToIntConv(@string val) {
             return (default, fmt.Errorf("%s must be formatted as key=value"u8, pair));
         }
         error err = default;
-        (@out[kv[0]], err) = strconv.Atoi(kv[1]);
+        var (ᴛ3, ᴛ4) = strconv.Atoi(kv[1]);
+        (@out[kv[0]], err) = (ᴛ3, ᴛ4);
         if (err != nil) {
             return (default, err);
         }
