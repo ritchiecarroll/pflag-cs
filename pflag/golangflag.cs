@@ -116,36 +116,36 @@ internal static void CopyToGoFlagSet⁔(/*this*/ ref FlagSet f, ж<goflag.FlagSe
 
         switch ((~flag).Value.type()) {
         case ж<stringValue> value: {
-            newSet.Value.StringVar(value.Reinterpret<stringValue, @string>(), flag.Name, flag.DefValue, usage);
+            newSet.StringVar(value.Reinterpret<stringValue, @string>(), flag.Name, flag.DefValue, usage);
             break;
         }
         case ж<intValue> value: {
-            newSet.Value.IntVar(value.Reinterpret<intValue, nint>(), flag.Name, ~value.Reinterpret<intValue, nint>(), usage);
+            newSet.IntVar(value.Reinterpret<intValue, nint>(), flag.Name, ~value.Reinterpret<intValue, nint>(), usage);
             break;
         }
         case ж<int64Value> value: {
-            newSet.Value.Int64Var(value.Reinterpret<int64Value, int64>(), flag.Name, ~value.Reinterpret<int64Value, int64>(), usage);
+            newSet.Int64Var(value.Reinterpret<int64Value, int64>(), flag.Name, ~value.Reinterpret<int64Value, int64>(), usage);
             break;
         }
         case ж<uintValue> value: {
-            newSet.Value.UintVar(value.Reinterpret<uintValue, nuint>(), flag.Name, ~value.Reinterpret<uintValue, nuint>(), usage);
+            newSet.UintVar(value.Reinterpret<uintValue, nuint>(), flag.Name, ~value.Reinterpret<uintValue, nuint>(), usage);
             break;
         }
         case ж<uint64Value> value: {
-            newSet.Value.Uint64Var(value.Reinterpret<uint64Value, uint64>(), flag.Name, ~value.Reinterpret<uint64Value, uint64>(), usage);
+            newSet.Uint64Var(value.Reinterpret<uint64Value, uint64>(), flag.Name, ~value.Reinterpret<uint64Value, uint64>(), usage);
             break;
         }
         case ж<durationValue> value: {
-            newSet.Value.DurationVar(value.Reinterpret<durationValue, time.Duration>(), flag.Name, ~value.Reinterpret<durationValue, time.Duration>(), usage);
+            newSet.DurationVar(value.Reinterpret<durationValue, time.Duration>(), flag.Name, ~value.Reinterpret<durationValue, time.Duration>(), usage);
             break;
         }
         case ж<float64Value> value: {
-            newSet.Value.Float64Var(value.Reinterpret<float64Value, float64>(), flag.Name, ~value.Reinterpret<float64Value, float64>(), usage);
+            newSet.Float64Var(value.Reinterpret<float64Value, float64>(), flag.Name, ~value.Reinterpret<float64Value, float64>(), usage);
             break;
         }
         default: {
             var value = (~flag).Value;
-            newSet.Value.Var((~flag).Value, flag.Name, usage);
+            newSet.Var((~flag).Value, flag.Name, usage);
             break;
         }}
     });

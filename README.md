@@ -1,7 +1,7 @@
 # pflag-cs
 
-[![converted by go2cs](https://cdn.jsdelivr.net/gh/ritchiecarroll/go2cs@master/docs/images/go2cs-badge.svg)](https://go2cs.net) [![Tests](https://img.shields.io/badge/Tests-177_matched_%2F_0_disclosed-brightgreen?logo=go)](https://github.com/ritchiecarroll/pflag-cs/blob/nuget-1.0.9.6/VALIDATION.md) [![C# Source](https://img.shields.io/badge/C%23_Source-@1.0.9.6-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/pflag-cs/tree/nuget-1.0.9.6)
-[![Go module](https://img.shields.io/badge/Go_module-@v1.0.9-00ADD8?logo=go)](https://pkg.go.dev/github.com/spf13/pflag@v1.0.9) [![go2cs](https://img.shields.io/badge/go2cs-@1.26.12.2-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/go2cs/tree/nuget-1.26.12.2)
+[![converted by go2cs](https://cdn.jsdelivr.net/gh/ritchiecarroll/go2cs@master/docs/images/go2cs-badge.svg)](https://go2cs.net) [![Tests](https://img.shields.io/badge/Tests-177_matched_%2F_0_disclosed-brightgreen?logo=go)](https://github.com/ritchiecarroll/pflag-cs/blob/nuget-1.0.9.7/VALIDATION.md) [![C# Source](https://img.shields.io/badge/C%23_Source-@1.0.9.7-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/pflag-cs/tree/nuget-1.0.9.7)
+[![Go module](https://img.shields.io/badge/Go_module-@v1.0.9-00ADD8?logo=go)](https://pkg.go.dev/github.com/spf13/pflag@v1.0.9) [![go2cs](https://img.shields.io/badge/go2cs-@1.26.12.3-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/go2cs/tree/nuget-1.26.12.3)
 
 [github.com/spf13/pflag](https://github.com/spf13/pflag), command-line flags for Go in the POSIX and GNU style,
 converted to C# by [go2cs](https://github.com/ritchiecarroll/go2cs) and published on NuGet as
@@ -37,11 +37,14 @@ var err = flags.Parse(new @string[] { "-n", "3", "--force", "notes.txt" }.slice(
 Console.WriteLine(err == null ? $"{count.Value} copies, force {force.Value}, of {flags.Value.Args()[0]}" : err.Error());
 ```
 
-It prints (run on linux-x64 on 2026-12-28, with this package):
+It prints (run on linux-x64 on 2026-12-31, with this package):
 
 ```text
 3 copies, force True, of notes.txt
 ```
+
+[How each part of Go looks in C#](https://go2cs.net/ConsumingGoFromCSharp.html): strings, slices, maps, errors,
+pointers, goroutines and channels.
 
 ## If something does not work
 
@@ -51,8 +54,8 @@ issues](https://go2cs.net/KnownIssues.html) lists what is known, with ways aroun
 
 ## What was tested
 
-Go's own tests of the module, converted to C# and compared test by test with `go test` on linux/amd64 on 2026-12-28,
-with go2cs 1.26.12.2: **177 matched, 0 disclosed**. A disclosed test is one that differs from Go for a known reason,
+Go's own tests of the module, converted to C# and compared test by test with `go test` on linux/amd64 on 2026-12-31,
+with go2cs 1.26.12.3: **177 matched, 0 disclosed**. A disclosed test is one that differs from Go for a known reason,
 which its proof page gives.
 
 [VALIDATION.md](VALIDATION.md) has the counts for each Go package and links the proof pages. Benchmarks and Go's
@@ -64,8 +67,8 @@ runnable examples are not run. The tests have not been compared on Windows or ma
 |:--|:--|
 | Go module | `github.com/spf13/pflag` v1.0.9 |
 | Checksum | `h1:9exaQaMOCwffKiiiYk6/BndUBv+iRViNW+4lEMi0PvY=` |
-| NuGet package | 1.0.9.6, from the tag [nuget-1.0.9.6](https://github.com/ritchiecarroll/pflag-cs/tree/nuget-1.0.9.6) |
-| go2cs | 1.26.12.2 |
+| NuGet package | 1.0.9.7, from the tag [nuget-1.0.9.7](https://github.com/ritchiecarroll/pflag-cs/tree/nuget-1.0.9.7) |
+| go2cs | 1.26.12.3 |
 | Go standard library | Go 1.26.12 |
 
 A rebuild of the same Go version adds a fourth, revision part: `1.0.9.N`, where N counts up from 1. The package holds
@@ -79,19 +82,18 @@ one assembly. Its builds differ by platform, so `lib/net10.0/` carries the Windo
   string is `@string`. A Go error is a result, not an exception, so check it.
 - It is usually slower than the Go original ([why](https://go2cs.net/FAQ.html#is-converted-code-slower-than-go)). The
   speed of this package has not been measured.
-- It is compiled against the `go.*` packages of go2cs 1.26.12.2. A later release can need a rebuild of this package.
+- It is compiled against the `go.*` packages of go2cs 1.26.12.3. A later release can need a rebuild of this package.
 - The Go standard library in it is that of Go 1.26.12, without the security fixes that Go released later. Review it
   before any use in production.
 
-[Consuming converted Go from C#](https://go2cs.net/ConsumingGoFromCSharp.html) shows how each part of Go looks in C#,
-and [Limitations](https://go2cs.net/Limitations.html) has the differences in general.
+[Limitations](https://go2cs.net/Limitations.html) has the differences in general.
 
 ## Convert it yourself
 
 You need the .NET 10 SDK and git. The tool brings the Go it works with.
 
 ```
-dotnet tool install -g go2cs --version 1.26.12.2
+dotnet tool install -g go2cs --version 1.26.12.3
 git clone --branch v1.0.9 https://github.com/spf13/pflag
 cd pflag
 go2cs -recurse=nuget . ../pflag-converted
@@ -119,16 +121,16 @@ nearest `Directory.Build.targets` above its own directory, which is the root one
 
 ```
 cd pflag
-dotnet build github.com.spf13.pflag.csproj -c Release -p:GoStdLibVersion=1.26.12.2
+dotnet build github.com.spf13.pflag.csproj -c Release -p:GoStdLibVersion=1.26.12.3
 ```
 
-This needs the .NET 10 SDK alone. The restore takes the `go.*` packages from nuget.org. `-p:GoStdLibVersion=1.26.12.2`
+This needs the .NET 10 SDK alone. The restore takes the `go.*` packages from nuget.org. `-p:GoStdLibVersion=1.26.12.3`
 pins the go2cs standard-library release the package was built against; without it the build takes the newest `1.26.*`.
 
 ### How it was made
 
-Converted with `go2cs -recurse=nuget -platforms linux/amd64` at go2cs commit `87b4f38f25`, against the `go.*` packages
-of release 1.26.12.2. Built and packed with the .NET SDK 10.0.405. The module's Go tests were converted and compared
+Converted with `go2cs -recurse=nuget -platforms linux/amd64` at go2cs commit `8286790499`, against the `go.*` packages
+of release 1.26.12.3. Built and packed with the .NET SDK 10.0.405. The module's Go tests were converted and compared
 at the same commit: `github.com/spf13/pflag` 177 matched, 0 disclosed. The package ships that report as
 `VALIDATION.md`.
 
